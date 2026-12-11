@@ -1,0 +1,59 @@
+{
+  "id": "be-01-colors",
+  "track": "be",
+  "order": 1,
+  "title": "Colors",
+  "titleVi": "Màu sắc",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "red",
+      "options": ["red", "blue", "green", "yellow"],
+      "answer": "red"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "blue",
+      "options": ["yellow", "blue", "red", "green"],
+      "answer": "blue"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "green",
+      "options": ["green", "red", "yellow", "blue"],
+      "answer": "green"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "yellow",
+      "options": ["blue", "green", "yellow", "red"],
+      "answer": "yellow"
+    },
+    {
+      "type": "pick_word",
+      "image": "orange",
+      "options": ["orange", "purple", "pink"],
+      "answer": "orange"
+    },
+    {
+      "type": "pick_word",
+      "image": "purple",
+      "options": ["pink", "purple", "black"],
+      "answer": "purple"
+    },
+    {
+      "type": "pick_word",
+      "image": "pink",
+      "options": ["white", "brown", "pink"],
+      "answer": "pink"
+    },
+    { "type": "spell_word", "image": "red", "answer": "red" },
+    { "type": "spell_word", "image": "blue", "answer": "blue" },
+    {
+      "type": "listen_pick_image",
+      "say": "black",
+      "options": ["white", "black", "brown", "pink"],
+      "answer": "black"
+    }
+  ]
+}

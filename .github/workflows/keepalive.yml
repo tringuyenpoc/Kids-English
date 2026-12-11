@@ -1,0 +1,26 @@
+# Gọi 1 truy vấn đọc nhẹ vào Supabase mỗi thứ Hai và thứ Năm,
+# để dự án gói Free không bị tạm dừng khi các bé nghỉ học lâu (Supabase dừng sau ~7 ngày ít hoạt động).
+# Lưu ý: chưa kiểm chứng Supabase có tính lượt gọi này là "đủ hoạt động" hay không.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: '17 1 * * 1,4' # 08:17 giờ VN, thứ Hai và thứ Năm
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping database
+        env:
+          URL: ${{ secrets.VITE_SUPABASE_URL }}
+          KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/rest/v1/milestones?select=level&limit=1" \
+            -H "apikey: $KEY")
+          echo "HTTP $code"
+          test "$code" = "200"

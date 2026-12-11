@@ -1,0 +1,77 @@
+/* Màu, font, bo góc dùng chung — lấy từ mockup đã duyệt. Sửa ở đây để đổi toàn app. */
+:root {
+  --ink: #1f2a44;
+  --ink-soft: #4a5878;
+  --sky: #eaf6ff;
+  --blue: #2763d8;
+  --blue-dark: #1d4fb8;
+  --sun: #ffc83d;
+  --sun-dark: #d9a21e;
+  --star: #ffb800;
+  --coral: #ff6b57;
+  --ok-bg: #ddf5e6;
+  --ok: #1f7a44;
+  --bad-bg: #fde3e0;
+  --bad: #b3362b;
+  --admin-bg: #f4f7fb;
+  --line: #dde6f0;
+  --teen-bg: #f5f3ff;
+  --teen: #5b2fb5;
+  --teen-ink: #1b1a33;
+  --font-kid-title: 'Baloo 2', system-ui, sans-serif;
+  --font-kid: 'Nunito', system-ui, sans-serif;
+  --font-teen: 'Be Vietnam Pro', system-ui, sans-serif;
+  --radius: 20px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: var(--font-kid);
+  color: var(--ink);
+  background: var(--sky);
+}
+button {
+  font: inherit;
+}
+.page {
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.btn-candy {
+  min-height: 56px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 4px 0 var(--sun-dark);
+  cursor: pointer;
+}
+.btn-candy:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.muted {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+.error {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 700;
+}

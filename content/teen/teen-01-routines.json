@@ -1,0 +1,79 @@
+{
+  "id": "teen-01-routines",
+  "track": "teen",
+  "order": 1,
+  "title": "Daily routines",
+  "titleVi": "Thói quen hằng ngày",
+  "questions": [
+    {
+      "type": "fill_blank",
+      "text": "She ___ to school every day.",
+      "options": ["go", "goes", "going", "gone"],
+      "answer": "goes",
+      "explainVi": "Chủ ngữ số ít ở thì hiện tại đơn: động từ thêm -s/-es."
+    },
+    {
+      "type": "fill_blank",
+      "text": "They ___ breakfast at 7 a.m.",
+      "options": ["has", "having", "have", "had to"],
+      "answer": "have",
+      "explainVi": "Chủ ngữ số nhiều (they) dùng động từ nguyên mẫu."
+    },
+    {
+      "type": "fill_blank",
+      "text": "I usually ___ up early.",
+      "options": ["get", "gets", "got", "getting"],
+      "answer": "get",
+      "explainVi": "Thói quen ở hiện tại dùng thì hiện tại đơn."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "brush my teeth",
+      "options": ["đánh răng", "rửa mặt", "chải tóc", "tắm"],
+      "answer": "đánh răng"
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "commute",
+      "options": ["đi lại (đi làm/đi học)", "nấu ăn", "dọn dẹp", "ngủ trưa"],
+      "answer": "đi lại (đi làm/đi học)"
+    },
+    {
+      "type": "fill_blank",
+      "text": "He ___ watch TV on weekdays.",
+      "options": ["don't", "doesn't", "isn't", "not"],
+      "answer": "doesn't",
+      "explainVi": "Phủ định hiện tại đơn với he/she/it dùng doesn't + động từ nguyên mẫu."
+    },
+    {
+      "type": "listen_pick_text",
+      "say": "I take a shower before bed.",
+      "options": [
+        "I take a shower before bed.",
+        "I take a shower after bed.",
+        "I take a flower before bed."
+      ],
+      "answer": "I take a shower before bed."
+    },
+    {
+      "type": "fill_blank",
+      "text": "___ do you go to bed?",
+      "options": ["What time", "How many", "Who", "Which"],
+      "answer": "What time",
+      "explainVi": "Hỏi giờ giấc dùng What time."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "usually",
+      "options": ["thường thường", "không bao giờ", "hiếm khi", "luôn luôn"],
+      "answer": "thường thường"
+    },
+    {
+      "type": "fill_blank",
+      "text": "My mom ___ dinner every evening.",
+      "options": ["cook", "cooks", "cooking", "cooked to"],
+      "answer": "cooks",
+      "explainVi": "My mom = she, động từ thêm -s."
+    }
+  ]
+}
