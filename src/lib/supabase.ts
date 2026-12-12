@@ -22,7 +22,8 @@ const MESSAGES: Record<string, string> = {
   over_weekly_cap: 'Tuần này đã hết ngân sách quà. Phiếu này để sang tuần sau.',
   claim_not_pending: 'Phiếu này không còn ở trạng thái chờ duyệt.',
   'Failed to fetch': 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại nhé.',
-  'Anonymous sign-ins are disabled': 'Supabase chưa bật “Allow anonymous sign-ins”. Nhờ bố bật trong Dashboard.',
+  'Anonymous sign-ins are disabled':
+    'Supabase chưa bật “Allow anonymous sign-ins”. Nhờ bố bật trong Dashboard.',
 };
 
 export function friendlyError(error: unknown): string {

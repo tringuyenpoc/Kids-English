@@ -53,3 +53,32 @@ export function nextMilestone(
 export function formatVnd(value: number) {
   return `${value.toLocaleString('vi-VN')}đ`;
 }
+
+/** Số sao hiển thị cho cả chặng trên bản đồ (0–3), từ sao tốt nhất / tối đa. */
+export function stageRating(best: number, max: number): 0 | 1 | 2 | 3 {
+  if (max <= 0 || best <= 0) return 0;
+  const ratio = best / max;
+  if (ratio >= 0.9) return 3;
+  if (ratio >= 0.7) return 2;
+  return 1;
+}
+
+/** Trạng thái từng chặng: đã chơi / đang tới lượt / còn khóa (chặng trước phải chơi rồi). */
+export function stageStatuses(stageIds: string[], played: Set<string>) {
+  let unlocked = true;
+  return stageIds.map((id) => {
+    const status = played.has(id) ? 'done' : unlocked ? 'current' : 'locked';
+    if (!played.has(id)) unlocked = false;
+    return { id, status } as const;
+  });
+}
+
+/** Xáo trộn (Fisher–Yates), trả mảng mới. */
+export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}

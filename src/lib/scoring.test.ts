@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_TIMING, formatVnd, nextMilestone, stageSummary, starsForAnswer } from './scoring';
+import {
+  DEFAULT_TIMING,
+  formatVnd,
+  nextMilestone,
+  shuffle,
+  stageRating,
+  stageStatuses,
+  stageSummary,
+  starsForAnswer,
+} from './scoring';
 
 const be = DEFAULT_TIMING.be;
 
@@ -42,4 +51,30 @@ describe('nextMilestone', () => {
 
 describe('formatVnd', () => {
   it('định dạng kiểu Việt Nam', () => expect(formatVnd(20000)).toBe('20.000đ'));
+});
+
+describe('stageRating', () => {
+  it('chưa có sao = 0', () => expect(stageRating(0, 30)).toBe(0));
+  it('24/30 (80%) = 2 sao', () => expect(stageRating(24, 30)).toBe(2));
+  it('27/30 (90%) = 3 sao', () => expect(stageRating(27, 30)).toBe(3));
+  it('5/30 = 1 sao', () => expect(stageRating(5, 30)).toBe(1));
+});
+
+describe('stageStatuses', () => {
+  it('chặng đầu mở sẵn, các chặng sau khóa', () =>
+    expect(stageStatuses(['a', 'b', 'c'], new Set()).map((s) => s.status)).toEqual([
+      'current',
+      'locked',
+      'locked',
+    ]));
+  it('chơi xong chặng a thì b tới lượt', () =>
+    expect(stageStatuses(['a', 'b', 'c'], new Set(['a'])).map((s) => s.status)).toEqual([
+      'done',
+      'current',
+      'locked',
+    ]));
+});
+
+describe('shuffle', () => {
+  it('giữ nguyên các phần tử', () => expect(shuffle([1, 2, 3, 4]).sort()).toEqual([1, 2, 3, 4]));
 });
