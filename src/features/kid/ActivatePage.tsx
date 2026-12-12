@@ -36,7 +36,9 @@ export function ActivatePage() {
       }
       const { data, error: claimError } = await supabase.rpc('claim_kid', { p_code: code });
       if (claimError) throw claimError;
-      setKid(data as ClaimedKid);
+      const result = data as ClaimedKid & { error?: string };
+      if (result.error) throw new Error(result.error);
+      setKid(result);
     } catch (err) {
       setError(friendlyError(err));
     } finally {

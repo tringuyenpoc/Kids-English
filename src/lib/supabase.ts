@@ -21,6 +21,7 @@ const MESSAGES: Record<string, string> = {
   already_chosen: 'Con đã chọn quà rồi.',
   over_weekly_cap: 'Tuần này đã hết ngân sách quà. Phiếu này để sang tuần sau.',
   claim_not_pending: 'Phiếu này không còn ở trạng thái chờ duyệt.',
+  too_many_attempts: 'Nhập sai mã quá nhiều lần. Chờ 1 tiếng rồi thử lại, hoặc nhờ bố tạo mã mới.',
   reward_claims_milestone_level_fkey: 'Mốc này đã có bé mở hộp nên không xóa được.',
   milestones_stars_required_key: 'Hai mốc không được trùng số sao.',
   'Failed to fetch': 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại nhé.',

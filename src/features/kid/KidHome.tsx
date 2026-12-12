@@ -45,10 +45,15 @@ export function KidHome() {
     );
   }
 
-  return state.data.track === 'teen' ? (
-    <TeenHome kid={state.data} />
-  ) : (
-    <StageMap kid={state.data} />
+  return (
+    <>
+      {state.offline && (
+        <div className="offline-banner" role="status">
+          Đang không có mạng – vẫn học được, kết quả sẽ lưu khi có mạng lại.
+        </div>
+      )}
+      {state.data.track === 'teen' ? <TeenHome kid={state.data} /> : <StageMap kid={state.data} />}
+    </>
   );
 }
 

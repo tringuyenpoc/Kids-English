@@ -163,6 +163,16 @@ export function AdminSettings({ email }: { email: string }) {
         </button>
       </div>
 
+      <div className="admin-card" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <strong>Dữ liệu của các bé</strong>
+        <span className="muted" style={{ fontSize: 13, lineHeight: 1.5 }}>
+          App chỉ lưu: biệt danh, màu avatar, nhánh học, số sao, lịch sử chơi (sao và thời gian từng
+          chặng) và phiếu quà. Không lưu tên thật, ảnh, ngày sinh, số điện thoại. Dữ liệu nằm trên
+          Supabase (máy chủ ở Mumbai, Ấn Độ) và chỉ bố đăng nhập quản trị xem được. Muốn xóa dữ liệu
+          của một bé: tab Các bé → nút ✕.
+        </span>
+      </div>
+
       <div className="admin-card admin-row">
         <span className="muted" style={{ fontSize: 13, minWidth: 0, overflowWrap: 'anywhere' }}>
           Đang đăng nhập: {email}

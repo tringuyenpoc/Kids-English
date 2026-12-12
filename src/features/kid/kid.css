@@ -539,3 +539,14 @@
   background: var(--teen-ink);
   font-family: var(--font-teen);
 }
+.offline-banner {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: #1f2a44;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 12px;
+}

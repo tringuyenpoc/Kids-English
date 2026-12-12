@@ -63,6 +63,17 @@ export function AdminKids() {
     void load();
   }, [load]);
 
+  // Xóa hẳn hồ sơ bé cùng toàn bộ sao, lịch sử chơi và phiếu quà (theo yêu cầu của bé/cha mẹ).
+  async function removeKid(kid: Kid) {
+    const typed = window.prompt(
+      `Xóa vĩnh viễn ${kid.nickname} cùng toàn bộ sao và phiếu quà? Không khôi phục được (trừ khi có file sao lưu).\nGõ XOA để xác nhận:`,
+    );
+    if (typed?.trim().toUpperCase() !== 'XOA') return;
+    const { error: err } = await supabase.from('kids').delete().eq('id', kid.id);
+    if (err) setError(friendlyError(err));
+    await load();
+  }
+
   async function showQr(kid: Kid) {
     setQrBusy(kid.id);
     const { data, error: err } = await supabase.rpc('admin_create_claim_code', { p_kid: kid.id });
@@ -121,6 +132,14 @@ export function AdminKids() {
               {stars[kid.id] ?? 0} sao · {kid.auth_user_id ? 'đã kích hoạt máy' : 'chưa kích hoạt'}
             </div>
           </div>
+          <button
+            className="btn btn-ghost"
+            aria-label={`Xóa ${kid.nickname}`}
+            style={{ padding: '0 12px' }}
+            onClick={() => removeKid(kid)}
+          >
+            ✕
+          </button>
           <button
             className="btn btn-ghost"
             disabled={qrBusy === kid.id}

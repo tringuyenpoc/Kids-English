@@ -85,6 +85,12 @@ npm run dev                  # mở địa chỉ hiện ra trong terminal
 
 Gói Free của Supabase không có sao lưu tự động. Mỗi tháng vào **Quản trị → Cài đặt → Xuất dữ liệu** để tải file JSON về.
 
+## Bảo mật & kiểm thử
+
+- Checklist bảo mật, quyền riêng tư và quy định pháp luật: `docs/SECURITY.md`.
+- Báo cáo kiểm thử và danh sách thử trên máy thật (UAT): `docs/TEST-REPORT.md`.
+- Khôi phục từ file sao lưu: `node scripts/restore-from-backup.mjs <file.json> > restore.sql`, rồi chạy `restore.sql` trong Supabase SQL Editor. Sau khôi phục các máy bé phải kích hoạt lại.
+
 ## Quy tắc khi sửa
 
 - Không đưa file `.env` / `.env.local` lên GitHub. Không bao giờ dùng secret key hay service_role key trong app.

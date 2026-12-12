@@ -45,9 +45,9 @@ select public.t_assert((select count(*) from public.kids) = 2, 'quản trị th�
 ------------------------------------------------------------ MÁY BÉ K1
 select set_config('request.jwt.claim.sub', :'k1', false), set_config('request.jwt.claims', '{"is_anonymous":true}', false) \gset
 select public.t_assert(not public.is_admin(), 'máy bé không phải quản trị');
-select public.t_expect_error('select public.claim_kid(''WRONG123'')', 'invalid_code');
+select public.t_assert((public.claim_kid('WRONG123') ->> 'error') = 'invalid_code', 'mã sai -> báo invalid_code');
 select public.t_assert((public.claim_kid(lower(:'code')) ->> 'nickname') = 'Bé Na', 'kích hoạt bằng mã (chữ thường vẫn nhận)');
-select public.t_expect_error(format('select public.claim_kid(%L)', :'code'), 'invalid_code');
+select public.t_assert((public.claim_kid(:'code') ->> 'error') = 'invalid_code', 'mã đã dùng không dùng lại được');
 select public.t_assert((select count(*) from public.kids) = 1, 'bé chỉ thấy hồ sơ của mình');
 
 select public.t_assert((public.submit_stage('be-01-colors', array[3,3,2,3,3,0,3,2,2,3], array[5000,5000,9000,4000,3000,8000,4000,12000,11000,5000]) ->> 'gained')::int = 24, 'lần 1: +24 sao');
@@ -119,6 +119,17 @@ select public.t_assert((select fits_this_week from public.claim_queue() where cl
 select public.t_assert((public.admin_mark_delivered(:'claim2') ->> 'spent')::int = 25000, 'trao phiếu tự viết: đã chi 25k');
 select set_config('request.jwt.claim.sub', :'k2', false), set_config('request.jwt.claims', '{"is_anonymous":true}', false) \gset
 select public.t_expect_error('select * from public.claim_queue()', 'not_allowed');
+
+------------------------------------------------------------ Chặn dò mã (0005)
+reset role;
+insert into auth.users (id, is_anonymous) values ('00000000-0000-0000-0000-0000000000b3', true);
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000b3', false), set_config('request.jwt.claims', '{"is_anonymous":true}', false) \gset
+select public.claim_kid('ZZZZZZZ' || n::text) from generate_series(2, 9) n \g /dev/null
+select public.claim_kid('ZZZZZZ22') \g /dev/null
+select public.claim_kid('ZZZZZZ23') \g /dev/null
+select public.t_assert((public.claim_kid('ZZZZZZ24') ->> 'error') = 'too_many_attempts', 'sai 10 lần trong 1 giờ -> bị chặn');
+select public.t_assert((select count(*) from public.claim_attempts) = 0, 'máy bé không đọc được bảng lượt thử (RLS)');
 
 reset role;
 \echo '=== TẤT CẢ KIỂM THỬ ĐẠT ==='
