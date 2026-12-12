@@ -3,7 +3,7 @@
   "track": "teen",
   "order": 1,
   "title": "Daily routines",
-  "titleVi": "Thói quen hằng ngày",
+  "titleVi": "Thói quen hằng ngày · Hiện tại đơn",
   "questions": [
     {
       "type": "fill_blank",
@@ -22,7 +22,7 @@
     {
       "type": "fill_blank",
       "text": "I usually ___ up early.",
-      "options": ["get", "gets", "got", "getting"],
+      "options": ["get", "gets", "to get", "getting"],
       "answer": "get",
       "explainVi": "Thói quen ở hiện tại dùng thì hiện tại đơn."
     },

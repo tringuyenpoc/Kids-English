@@ -394,3 +394,148 @@
   font-size: 13px;
   font-weight: 800;
 }
+
+/* ===== Nhánh Teen (mockup 10–11): gọn, tông tím, font Be Vietnam Pro ===== */
+.teen {
+  background: var(--teen-bg);
+  font-family: var(--font-teen);
+  color: var(--teen-ink);
+}
+.teen h1,
+.teen h2 {
+  font-family: var(--font-teen);
+  letter-spacing: -0.01em;
+}
+.teen .bubble {
+  border-radius: 16px;
+  box-shadow: none;
+  border: 1px solid #e2ddf7;
+}
+.teen .bubble h1 {
+  font-family: var(--font-teen);
+  font-size: 22px;
+  line-height: 1.35;
+}
+.teen .progress {
+  background: #e2ddf7;
+  height: 8px;
+}
+.teen .progress > div {
+  background: var(--teen);
+}
+.teen .listen-btn {
+  background: var(--teen);
+  box-shadow: 0 4px 0 #45208f;
+  font-size: 16px;
+  min-height: 48px;
+}
+.teen .icon-btn {
+  box-shadow: none;
+  border: 1px solid #e2ddf7;
+  border-radius: 12px;
+}
+.teen .pill-btn {
+  background: var(--teen);
+  color: #fff;
+  box-shadow: none;
+  border-radius: 12px;
+}
+.teen .muted {
+  color: #55527a;
+}
+.teen .kid-nav a.active {
+  background: var(--teen);
+}
+.t-tag {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--teen);
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+.t-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.t-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid #e2ddf7;
+  text-align: left;
+  font-family: var(--font-teen);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--teen-ink);
+  cursor: pointer;
+}
+.t-opt.right {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+}
+.t-opt.wrong {
+  background: var(--bad-bg);
+  border-color: var(--bad);
+}
+.t-key {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--teen-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.t-unit {
+  background: #fff;
+  border: 1px solid #e2ddf7;
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--teen-ink);
+  text-decoration: none;
+}
+.t-unit.current {
+  border: 2px solid var(--teen);
+}
+.t-unit.locked {
+  background: #efecfa;
+}
+.t-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.t-gift {
+  background: var(--teen-ink);
+  color: #fff;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.t-gift .bar {
+  height: 8px;
+  background: #3a3760;
+}
+.teen-result {
+  background: var(--teen-ink);
+  font-family: var(--font-teen);
+}

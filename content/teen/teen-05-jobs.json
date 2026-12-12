@@ -1,0 +1,78 @@
+{
+  "id": "teen-05-jobs",
+  "track": "teen",
+  "order": 5,
+  "title": "Jobs and future",
+  "titleVi": "Nghề nghiệp · Tương lai",
+  "questions": [
+    {
+      "type": "fill_blank",
+      "text": "I think robots ___ do many jobs in the future.",
+      "options": ["will", "are", "did", "have"],
+      "answer": "will",
+      "explainVi": "Dự đoán về tương lai dùng will + động từ nguyên mẫu."
+    },
+    {
+      "type": "fill_blank",
+      "text": "She ___ going to study medicine next year.",
+      "options": ["is", "are", "will", "does"],
+      "answer": "is",
+      "explainVi": "Kế hoạch đã định: be going to + động từ. Chủ ngữ she dùng is."
+    },
+    {
+      "type": "fill_blank",
+      "text": "They are going to ___ a new company.",
+      "options": ["start", "started", "starts", "starting"],
+      "answer": "start",
+      "explainVi": "Sau be going to dùng động từ nguyên mẫu."
+    },
+    {
+      "type": "fill_blank",
+      "text": "When I grow up, I ___ be a pilot.",
+      "options": ["want to", "wants to", "wanting", "to want"],
+      "answer": "want to",
+      "explainVi": "Chủ ngữ I ở hiện tại dùng want to + động từ."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "engineer",
+      "options": ["kỹ sư", "bác sĩ", "giáo viên", "kế toán"],
+      "answer": "kỹ sư"
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "salary",
+      "options": ["tiền lương", "công việc", "phỏng vấn", "đồng nghiệp"],
+      "answer": "tiền lương"
+    },
+    {
+      "type": "listen_pick_text",
+      "say": "He is going to apply for the job tomorrow.",
+      "options": [
+        "He is going to apply for the job tomorrow.",
+        "He is going to apply for the job today.",
+        "He was going to apply for the job tomorrow."
+      ],
+      "answer": "He is going to apply for the job tomorrow."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "interview",
+      "options": ["phỏng vấn", "hợp đồng", "văn phòng", "nghề nghiệp"],
+      "answer": "phỏng vấn"
+    },
+    {
+      "type": "fill_blank",
+      "text": "Don't worry, I ___ help you with your homework.",
+      "options": ["will", "am going", "going to", "would to"],
+      "answer": "will",
+      "explainVi": "Quyết định ngay lúc nói (đề nghị giúp) dùng will."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "skill",
+      "options": ["kỹ năng", "kinh nghiệm", "trường học", "bằng cấp"],
+      "answer": "kỹ năng"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "teen-03-technology",
+  "track": "teen",
+  "order": 3,
+  "title": "Technology",
+  "titleVi": "Công nghệ · So sánh hơn",
+  "questions": [
+    {
+      "type": "fill_blank",
+      "text": "My new phone is ___ than my old one.",
+      "options": ["new", "newer", "more new", "newest"],
+      "answer": "newer",
+      "explainVi": "Tính từ ngắn thêm -er: new → newer."
+    },
+    {
+      "type": "fill_blank",
+      "text": "This laptop is ___ than that one.",
+      "options": ["expensive", "expensiver", "more expensive", "most expensive"],
+      "answer": "more expensive",
+      "explainVi": "Tính từ dài dùng more + tính từ: more expensive."
+    },
+    {
+      "type": "fill_blank",
+      "text": "The internet is ___ today than yesterday.",
+      "options": ["fast", "faster", "more fast", "fastest"],
+      "answer": "faster",
+      "explainVi": "Tính từ ngắn: fast → faster."
+    },
+    {
+      "type": "fill_blank",
+      "text": "Tablets are ___ to carry than laptops.",
+      "options": ["easy", "easier", "more easy", "easiest"],
+      "answer": "easier",
+      "explainVi": "Tính từ tận cùng -y: đổi y → i rồi thêm -er: easy → easier."
+    },
+    {
+      "type": "fill_blank",
+      "text": "This game is ___ than the old version.",
+      "options": ["good", "better", "gooder", "best"],
+      "answer": "better",
+      "explainVi": "Good là tính từ bất quy tắc: good → better → best."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "download",
+      "options": ["tải xuống", "tải lên", "đăng nhập", "sạc pin"],
+      "answer": "tải xuống"
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "password",
+      "options": ["mật khẩu", "tên đăng nhập", "màn hình", "bàn phím"],
+      "answer": "mật khẩu"
+    },
+    {
+      "type": "listen_pick_text",
+      "say": "Please charge your phone before the trip.",
+      "options": [
+        "Please charge your phone before the trip.",
+        "Please change your phone before the trip.",
+        "Please charge your phone after the trip."
+      ],
+      "answer": "Please charge your phone before the trip."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "screen",
+      "options": ["màn hình", "loa", "chuột", "dây cáp"],
+      "answer": "màn hình"
+    },
+    {
+      "type": "fill_blank",
+      "text": "Robots are getting ___ every year.",
+      "options": ["smart", "smarter", "more smart", "smartest"],
+      "answer": "smarter",
+      "explainVi": "Tính từ ngắn: smart → smarter. “Get + so sánh hơn” nghĩa là ngày càng…"
+    }
+  ]
+}

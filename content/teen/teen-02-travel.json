@@ -1,0 +1,79 @@
+{
+  "id": "teen-02-travel",
+  "track": "teen",
+  "order": 2,
+  "title": "Travel",
+  "titleVi": "Du lịch · Quá khứ đơn",
+  "questions": [
+    {
+      "type": "fill_blank",
+      "text": "Last summer, we ___ to Da Nang.",
+      "options": ["go", "went", "gone", "going"],
+      "answer": "went",
+      "explainVi": "Hành động đã xong trong quá khứ (last summer) dùng quá khứ đơn: go → went."
+    },
+    {
+      "type": "fill_blank",
+      "text": "She ___ a lot of photos on the trip.",
+      "options": ["take", "takes", "took", "taken"],
+      "answer": "took",
+      "explainVi": "Quá khứ đơn của take là took."
+    },
+    {
+      "type": "fill_blank",
+      "text": "___ you enjoy the beach yesterday?",
+      "options": ["Do", "Did", "Does", "Are"],
+      "answer": "Did",
+      "explainVi": "Câu hỏi quá khứ đơn: Did + chủ ngữ + động từ nguyên mẫu."
+    },
+    {
+      "type": "fill_blank",
+      "text": "We didn't ___ the museum because it was closed.",
+      "options": ["visit", "visited", "visits", "visiting"],
+      "answer": "visit",
+      "explainVi": "Sau didn't dùng động từ nguyên mẫu."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "luggage",
+      "options": ["hành lý", "vé máy bay", "khách sạn", "bản đồ"],
+      "answer": "hành lý"
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "passport",
+      "options": ["hộ chiếu", "hành lý", "sân bay", "tiền tệ"],
+      "answer": "hộ chiếu"
+    },
+    {
+      "type": "listen_pick_text",
+      "say": "Our flight was delayed for two hours.",
+      "options": [
+        "Our flight was delayed for two hours.",
+        "Our flight was delayed for two days.",
+        "Our fight was delayed for two hours."
+      ],
+      "answer": "Our flight was delayed for two hours."
+    },
+    {
+      "type": "fill_blank",
+      "text": "The hotel ___ very clean and quiet.",
+      "options": ["is", "was", "were", "be"],
+      "answer": "was",
+      "explainVi": "Chủ ngữ số ít ở quá khứ dùng was."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "souvenir",
+      "options": ["quà lưu niệm", "hướng dẫn viên", "hành trình", "bãi biển"],
+      "answer": "quà lưu niệm"
+    },
+    {
+      "type": "fill_blank",
+      "text": "They ___ by train from Hanoi to Hue.",
+      "options": ["travel", "travelled", "travels", "travelling"],
+      "answer": "travelled",
+      "explainVi": "Quá khứ đơn của travel là travelled (tiếng Anh-Anh) hoặc traveled (tiếng Anh-Mỹ)."
+    }
+  ]
+}

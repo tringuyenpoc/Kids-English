@@ -1,0 +1,78 @@
+{
+  "id": "teen-04-environment",
+  "track": "teen",
+  "order": 4,
+  "title": "Environment",
+  "titleVi": "Môi trường · Câu bị động",
+  "questions": [
+    {
+      "type": "fill_blank",
+      "text": "Plastic bottles ___ recycled in this factory.",
+      "options": ["is", "are", "be", "being"],
+      "answer": "are",
+      "explainVi": "Bị động hiện tại đơn: am/is/are + V3. Chủ ngữ số nhiều dùng are."
+    },
+    {
+      "type": "fill_blank",
+      "text": "Trees ___ planted by students every spring.",
+      "options": ["are", "is", "do", "have"],
+      "answer": "are",
+      "explainVi": "Bị động: are + planted (V3)."
+    },
+    {
+      "type": "fill_blank",
+      "text": "Paper is ___ from wood.",
+      "options": ["make", "made", "making", "makes"],
+      "answer": "made",
+      "explainVi": "Bị động cần quá khứ phân từ (V3): make → made."
+    },
+    {
+      "type": "fill_blank",
+      "text": "This river is ___ by waste from factories.",
+      "options": ["pollute", "polluted", "polluting", "pollutes"],
+      "answer": "polluted",
+      "explainVi": "Bị động: is + polluted (V3)."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "pollution",
+      "options": ["ô nhiễm", "tái chế", "rác thải", "khí hậu"],
+      "answer": "ô nhiễm"
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "recycle",
+      "options": ["tái chế", "vứt bỏ", "tiết kiệm", "trồng cây"],
+      "answer": "tái chế"
+    },
+    {
+      "type": "listen_pick_text",
+      "say": "Turn off the lights when you leave the room.",
+      "options": [
+        "Turn off the lights when you leave the room.",
+        "Turn on the lights when you leave the room.",
+        "Turn off the lights when you live in the room."
+      ],
+      "answer": "Turn off the lights when you leave the room."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "climate change",
+      "options": ["biến đổi khí hậu", "thời tiết xấu", "năng lượng mặt trời", "thiên tai"],
+      "answer": "biến đổi khí hậu"
+    },
+    {
+      "type": "fill_blank",
+      "text": "Energy ___ saved if we use public transport.",
+      "options": ["is", "are", "were", "be"],
+      "answer": "is",
+      "explainVi": "Energy là danh từ không đếm được, dùng is + saved."
+    },
+    {
+      "type": "vocab_meaning",
+      "word": "save water",
+      "options": ["tiết kiệm nước", "tưới nước", "nước sạch", "uống nước"],
+      "answer": "tiết kiệm nước"
+    }
+  ]
+}

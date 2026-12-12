@@ -6,6 +6,7 @@ import { formatVnd, nextMilestone, stageRating, stageStatuses } from '../../lib/
 import { useKidData, type KidData } from '../../lib/useKidData';
 import { GiftBox } from '../../components/GiftBox';
 import { KidNav } from '../../components/KidNav';
+import { TeenHome } from './TeenHome';
 import './kid.css';
 
 // Trang chính của bé: chào, tổng sao, tiến độ hộp quà, bản đồ chặng.
@@ -44,7 +45,11 @@ export function KidHome() {
     );
   }
 
-  return <StageMap kid={state.data} />;
+  return state.data.track === 'teen' ? (
+    <TeenHome kid={state.data} />
+  ) : (
+    <StageMap kid={state.data} />
+  );
 }
 
 const LOOK = {

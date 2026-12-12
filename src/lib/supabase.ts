@@ -21,6 +21,8 @@ const MESSAGES: Record<string, string> = {
   already_chosen: 'Con đã chọn quà rồi.',
   over_weekly_cap: 'Tuần này đã hết ngân sách quà. Phiếu này để sang tuần sau.',
   claim_not_pending: 'Phiếu này không còn ở trạng thái chờ duyệt.',
+  reward_claims_milestone_level_fkey: 'Mốc này đã có bé mở hộp nên không xóa được.',
+  milestones_stars_required_key: 'Hai mốc không được trùng số sao.',
   'Failed to fetch': 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại nhé.',
   'Anonymous sign-ins are disabled':
     'Supabase chưa bật “Allow anonymous sign-ins”. Nhờ bố bật trong Dashboard.',

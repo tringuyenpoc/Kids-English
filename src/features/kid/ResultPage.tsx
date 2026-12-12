@@ -60,7 +60,7 @@ function Result({ result }: { result: PlayResult }) {
   const rating = stageRating(summary.total, summary.max);
 
   return (
-    <main className="page result">
+    <main className={stage.track === 'teen' ? 'page result teen-result' : 'page result'}>
       <div style={{ textAlign: 'center' }}>
         <div style={{ fontWeight: 800 }}>{stage.title}</div>
         <h1

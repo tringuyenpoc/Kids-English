@@ -5,6 +5,8 @@ import { useSession } from '../../lib/session';
 import { AdminLogin } from './AdminLogin';
 import { AdminKids } from './AdminKids';
 import { AdminInbox } from './AdminInbox';
+import { AdminRewards } from './AdminRewards';
+import { AdminSettings } from './AdminSettings';
 import './admin.css';
 
 // Cổng vào trang quản trị: chưa đăng nhập → form đăng nhập; đăng nhập rồi → kiểm tra quyền.
@@ -69,8 +71,8 @@ export function AdminHome() {
         <Route index element={<Navigate to="hop-thu" replace />} />
         <Route path="cac-be" element={<AdminKids />} />
         <Route path="hop-thu" element={<AdminInbox onChanged={refreshCount} />} />
-        <Route path="moc-qua" element={<Soon title="Mốc quà" />} />
-        <Route path="cai-dat" element={<AdminSettingsStub email={session.user.email ?? ''} />} />
+        <Route path="moc-qua" element={<AdminRewards />} />
+        <Route path="cai-dat" element={<AdminSettings email={session.user.email ?? ''} />} />
       </Routes>
       <nav className="admin-nav" aria-label="Quản trị">
         <NavLink to="/quan-tri/hop-thu">
@@ -90,31 +92,5 @@ export function AdminHome() {
         <NavLink to="/quan-tri/cai-dat">Cài đặt</NavLink>
       </nav>
     </div>
-  );
-}
-
-function Soon({ title }: { title: string }) {
-  return (
-    <main className="admin-main">
-      <h1>{title}</h1>
-      <div className="admin-card muted">Sẽ làm ở các chức năng tiếp theo của Giai đoạn 6.</div>
-    </main>
-  );
-}
-
-function AdminSettingsStub({ email }: { email: string }) {
-  return (
-    <main className="admin-main">
-      <h1>Cài đặt</h1>
-      <div className="admin-card muted">
-        Trần ngân sách, ngưỡng giây và xuất dữ liệu sẽ làm ở chức năng 6.
-      </div>
-      <div className="admin-card admin-row">
-        <span className="muted">Đang đăng nhập: {email}</span>
-        <button className="btn btn-ghost" onClick={() => supabase.auth.signOut()}>
-          Đăng xuất
-        </button>
-      </div>
-    </main>
   );
 }

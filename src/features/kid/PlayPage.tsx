@@ -32,8 +32,8 @@ const PROMPTS: Record<Question['type'], string> = {
   listen_pick_image: 'Nghe rồi chọn hình đúng nhé!',
   pick_word: 'Nhìn hình rồi chọn từ đúng nhé!',
   spell_word: 'Xếp chữ thành từ đúng nhé!',
-  fill_blank: 'Chọn từ đúng',
-  vocab_meaning: 'Chọn nghĩa đúng',
+  fill_blank: 'Chọn từ đúng để điền vào chỗ trống',
+  vocab_meaning: 'Chọn nghĩa tiếng Việt đúng',
   listen_pick_text: 'Nghe rồi chọn câu đúng',
 };
 
@@ -50,14 +50,15 @@ function Game({ stage, timing }: { stage: Stage; timing: Timing }) {
   const [heardIndex, setHeardIndex] = useState(-1);
   const startRef = useRef(0);
   const q = questions[index];
-  const needsAudio = q.type === 'listen_pick_image';
+  const teen = stage.track === 'teen';
+  const needsAudio = q.type === 'listen_pick_image' || q.type === 'listen_pick_text';
   const ready = !needsAudio || heardIndex === index;
 
   // Mỗi câu mới: đọc câu hỏi (nếu có), rồi mới bắt đầu tính giờ.
   useEffect(() => {
     let cancelled = false;
     startRef.current = now();
-    if (q.type === 'listen_pick_image' && q.say) {
+    if ((q.type === 'listen_pick_image' || q.type === 'listen_pick_text') && q.say) {
       speak(q.say).then(() => {
         if (cancelled) return;
         startRef.current = now();
@@ -76,7 +77,10 @@ function Game({ stage, timing }: { stage: Stage; timing: Timing }) {
     setAnswer({ value, stars: got });
     setStars((s) => [...s, got]);
     setDurations((d) => [...d, elapsed]);
-    if (got > 0) void speak(q.answer);
+    // Đọc lại đáp án đúng bằng tiếng Anh (nghĩa tiếng Việt thì không đọc).
+    if (got > 0 && q.type !== 'vocab_meaning') {
+      void speak(q.type === 'fill_blank' && q.text ? q.text.replace('___', q.answer) : q.answer);
+    }
   }
 
   function next() {
@@ -90,15 +94,21 @@ function Game({ stage, timing }: { stage: Stage; timing: Timing }) {
   }
 
   const title = q.text
-    ? q.text
+    ? q.text.replace('___', '______')
     : q.type === 'listen_pick_image'
       ? `Which one is ${q.say}?`
       : q.type === 'pick_word'
         ? 'What is this?'
-        : 'Spell it!';
+        : q.type === 'vocab_meaning'
+          ? `“${q.word}” nghĩa là gì?`
+          : q.type === 'listen_pick_text'
+            ? 'Bạn nghe được câu nào?'
+            : 'Spell it!';
+  const audioText =
+    q.say ?? (q.type === 'vocab_meaning' ? q.word : q.type === 'spell_word' ? q.answer : undefined);
 
   return (
-    <main className="page" style={{ gap: 14 }}>
+    <main className={teen ? 'page teen' : 'page'} style={{ gap: 14 }}>
       <div className="play-top">
         <Link to="/" className="icon-btn" aria-label="Thoát chặng">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -114,8 +124,9 @@ function Game({ stage, timing }: { stage: Stage; timing: Timing }) {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10 }}>
-        <Mascot size={64} />
+        {!teen && <Mascot size={64} />}
         <div className="bubble">
+          {teen && <div className="t-tag">{stage.title.toUpperCase()}</div>}
           <div className="muted" style={{ fontSize: 14 }}>
             {PROMPTS[q.type]}
           </div>
@@ -123,8 +134,8 @@ function Game({ stage, timing }: { stage: Stage; timing: Timing }) {
         </div>
       </div>
 
-      {(q.say || q.type === 'spell_word') && (
-        <button className="listen-btn" onClick={() => void speak(q.say ?? q.answer)}>
+      {audioText && (
+        <button className="listen-btn" onClick={() => void speak(audioText)}>
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" />
             <path
@@ -139,7 +150,7 @@ function Game({ stage, timing }: { stage: Stage; timing: Timing }) {
         </button>
       )}
       {!speechSupported && (
-        <p className="muted">Máy này không đọc được tiếng Anh, con nhìn hình làm nhé.</p>
+        <p className="muted">Máy này không đọc được tiếng Anh, hãy nhìn chữ và hình để làm nhé.</p>
       )}
 
       {/* Thanh thời gian: chạy hết là qua mức 3 sao */}
@@ -187,6 +198,22 @@ function Game({ stage, timing }: { stage: Stage; timing: Timing }) {
         </>
       )}
 
+      {(q.type === 'fill_blank' || q.type === 'vocab_meaning' || q.type === 'listen_pick_text') && (
+        <div className="t-list">
+          {q.options?.map((o, i) => (
+            <button
+              key={o}
+              className={`t-opt ${optClass(o, q.answer, answer?.value)}`}
+              onClick={() => choose(o)}
+              disabled={!ready}
+            >
+              <span className="t-key">{'ABCD'[i]}</span>
+              <span>{o}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       {q.type === 'spell_word' && (
         <SpellWord key={index} q={q} disabled={!!answer} onDone={choose} />
       )}
@@ -211,6 +238,11 @@ function Game({ stage, timing }: { stage: Stage; timing: Timing }) {
                   : 'Lần sau nhanh hơn để được 3 sao nhé!'
                 : `Đáp án đúng là: ${q.answer}`}
             </div>
+            {q.explainVi && (
+              <div style={{ fontSize: 14, fontWeight: 600, marginTop: 4, lineHeight: 1.45 }}>
+                {q.explainVi}
+              </div>
+            )}
           </div>
           <button className="pill-btn" onClick={next}>
             {index + 1 < questions.length ? 'Tiếp' : 'Xem kết quả'}
