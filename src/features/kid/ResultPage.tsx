@@ -165,9 +165,14 @@ function Result({ result }: { result: PlayResult }) {
             </div>
             <div className="muted" style={{ fontSize: 14 }}>
               {next.ready
-                ? `Đủ mốc ${next.stars_required} sao để mở hộp ${formatVnd(next.value_vnd)} (sắp có)`
+                ? `Đủ mốc ${next.stars_required} sao để mở hộp ${formatVnd(next.value_vnd)}`
                 : `Còn ${next.stars_required - server.total} sao nữa để mở hộp ${formatVnd(next.value_vnd)}`}
             </div>
+            {next.ready && (
+              <Link to="/mo-qua" className="pill-btn" style={{ marginTop: 8 }}>
+                Mở hộp quà
+              </Link>
+            )}
           </div>
         </div>
       )}

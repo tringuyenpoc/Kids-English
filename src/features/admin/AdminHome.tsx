@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import { useCallback, useEffect, useState } from 'react';
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { useSession } from '../../lib/session';
 import { AdminLogin } from './AdminLogin';
 import { AdminKids } from './AdminKids';
+import { AdminInbox } from './AdminInbox';
 import './admin.css';
 
 // Cổng vào trang quản trị: chưa đăng nhập → form đăng nhập; đăng nhập rồi → kiểm tra quyền.
@@ -24,6 +25,20 @@ export function AdminHome() {
       cancelled = true;
     };
   }, [userId, isAnonymous]);
+
+  const location = useLocation();
+  const [pendingCount, setPendingCount] = useState(0);
+  const refreshCount = useCallback(() => {
+    supabase
+      .from('reward_claims')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'cho_duyet')
+      .then(({ count }) => setPendingCount(count ?? 0));
+  }, []);
+  // Cập nhật số phiếu chờ mỗi khi đổi tab.
+  useEffect(() => {
+    if (check === 'yes') refreshCount();
+  }, [check, location.pathname, refreshCount]);
 
   if (loading) return <p className="page muted">Đang tải…</p>;
 
@@ -51,17 +66,28 @@ export function AdminHome() {
   return (
     <div className="admin">
       <Routes>
-        <Route index element={<Navigate to="cac-be" replace />} />
+        <Route index element={<Navigate to="hop-thu" replace />} />
         <Route path="cac-be" element={<AdminKids />} />
-        <Route path="hop-thu" element={<Soon title="Hộp thư" />} />
+        <Route path="hop-thu" element={<AdminInbox onChanged={refreshCount} />} />
         <Route path="moc-qua" element={<Soon title="Mốc quà" />} />
         <Route path="cai-dat" element={<AdminSettingsStub email={session.user.email ?? ''} />} />
       </Routes>
       <nav className="admin-nav" aria-label="Quản trị">
-        <NavLink to="hop-thu">Hộp thư</NavLink>
-        <NavLink to="cac-be">Các bé</NavLink>
-        <NavLink to="moc-qua">Mốc quà</NavLink>
-        <NavLink to="cai-dat">Cài đặt</NavLink>
+        <NavLink to="/quan-tri/hop-thu">
+          Hộp thư
+          {pendingCount > 0 && (
+            <span
+              className="badge"
+              style={{ marginLeft: 6 }}
+              aria-label={`${pendingCount} phiếu chờ`}
+            >
+              {pendingCount}
+            </span>
+          )}
+        </NavLink>
+        <NavLink to="/quan-tri/cac-be">Các bé</NavLink>
+        <NavLink to="/quan-tri/moc-qua">Mốc quà</NavLink>
+        <NavLink to="/quan-tri/cai-dat">Cài đặt</NavLink>
       </nav>
     </div>
   );

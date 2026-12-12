@@ -30,7 +30,7 @@ scripts/
 
 ### 1. Supabase (làm 1 lần, trong Dashboard)
 
-1. **SQL Editor** → lần lượt dán và chạy: `supabase/migrations/0001_schema.sql`, `0002_rls.sql`, `0003_rpc.sql`, rồi `supabase/seed.sql`.
+1. **SQL Editor** → lần lượt dán và chạy mọi file trong `supabase/migrations/` theo số thứ tự (0001, 0002, …), rồi `supabase/seed.sql`.
 2. Chạy `npm run sync-stages > supabase/stages.sql`, dán nội dung file đó vào SQL Editor và chạy.
 3. **Authentication → Sign In / Providers**: bật **Allow anonymous sign-ins** (để máy bé kích hoạt bằng QR).
 4. **Authentication → Users → Add user**: tạo tài khoản email + mật khẩu cho bố. Chép **User UID** rồi chạy trong SQL Editor:

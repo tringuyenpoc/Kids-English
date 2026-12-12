@@ -278,3 +278,119 @@
     width: 0%;
   }
 }
+.kid-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 10px;
+  padding: 10px 20px calc(18px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -2px 12px rgba(31, 42, 68, 0.08);
+  z-index: 5;
+}
+.kid-nav a {
+  flex: 1;
+  min-height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--sky);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+}
+.kid-nav a.active {
+  background: var(--blue);
+  color: #fff;
+}
+.badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.with-nav {
+  padding-bottom: 110px;
+}
+.gift-page {
+  background: #fff3cf;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: #fff;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 0 #e8d49a;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  font: inherit;
+}
+.choice.on {
+  border-color: var(--blue);
+  box-shadow: 0 4px 0 var(--blue-dark);
+}
+.choice-name {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 800;
+}
+.box-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  animation: wiggle 1.6s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  10% {
+    transform: rotate(-6deg);
+  }
+  20% {
+    transform: rotate(6deg);
+  }
+  30% {
+    transform: rotate(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .box-btn {
+    animation: none;
+  }
+}
+.claim {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 14px 16px;
+}
+.status {
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 800;
+}

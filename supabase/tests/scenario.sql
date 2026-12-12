@@ -108,5 +108,17 @@ set role anon;
 select public.t_assert((select count(*) from public.kids) = 0, 'người chưa đăng nhập không thấy bé nào');
 select public.t_expect_error('select public.claim_kid(''ABCDEFGH'')', 'permission denied');
 
+------------------------------------------------------------ Hàng chờ ngân sách tuần (0004)
+set role authenticated;
+select set_config('request.jwt.claim.sub', :'k1', false), set_config('request.jwt.claims', '{"is_anonymous":true}', false) \gset
+select public.t_assert((select count(*) from public.claim_queue()) = 1, 'bé chỉ thấy phiếu chờ của mình trong hàng');
+select public.t_assert(not (select fits_this_week from public.claim_queue() where claim_id = :'claim2'), 'trần 20k, đã trao 10k: phiếu 15k sang tuần sau');
+select set_config('request.jwt.claim.sub', :'admin', false), set_config('request.jwt.claims', '{"is_anonymous":false}', false) \gset
+update public.settings set value = '30000' where key = 'weekly_cap_vnd';
+select public.t_assert((select fits_this_week from public.claim_queue() where claim_id = :'claim2'), 'nâng trần 30k: phiếu 15k vừa ngân sách tuần này');
+select public.t_assert((public.admin_mark_delivered(:'claim2') ->> 'spent')::int = 25000, 'trao phiếu tự viết: đã chi 25k');
+select set_config('request.jwt.claim.sub', :'k2', false), set_config('request.jwt.claims', '{"is_anonymous":true}', false) \gset
+select public.t_expect_error('select * from public.claim_queue()', 'not_allowed');
+
 reset role;
 \echo '=== TẤT CẢ KIỂM THỬ ĐẠT ==='

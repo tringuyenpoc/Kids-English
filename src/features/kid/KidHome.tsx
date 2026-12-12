@@ -5,6 +5,7 @@ import { stagesFor } from '../../lib/content';
 import { formatVnd, nextMilestone, stageRating, stageStatuses } from '../../lib/scoring';
 import { useKidData, type KidData } from '../../lib/useKidData';
 import { GiftBox } from '../../components/GiftBox';
+import { KidNav } from '../../components/KidNav';
 import './kid.css';
 
 // Trang chính của bé: chào, tổng sao, tiến độ hộp quà, bản đồ chặng.
@@ -59,9 +60,11 @@ function StageMap({ kid }: { kid: KidData }) {
     new Set(Object.keys(kid.best)),
   );
   const next = nextMilestone(kid.total, kid.milestones, kid.openedLevels);
+  const unchosen = kid.claims.find((c) => c.status === 'cho_chon' || c.status === 'chon_lai');
+  const todo = kid.claims.filter((c) => c.status === 'cho_chon' || c.status === 'chon_lai').length;
 
   return (
-    <main className="page">
+    <main className="page with-nav">
       <div className="kid-top">
         <Mascot size={48} />
         <div style={{ flex: 1 }}>
@@ -90,11 +93,33 @@ function StageMap({ kid }: { kid: KidData }) {
             </div>
             <div className="muted" style={{ fontSize: 14 }}>
               {next.ready
-                ? `Hộp ${formatVnd(next.value_vnd)} (mở hộp sẽ có ở bản cập nhật sau)`
+                ? `Hộp ${formatVnd(next.value_vnd)} đang chờ con`
                 : `${kid.total} / ${next.stars_required} sao · còn ${next.missing} sao để mở hộp ${formatVnd(next.value_vnd)}`}
             </div>
+            {next.ready && (
+              <Link to="/mo-qua" className="pill-btn" style={{ alignSelf: 'flex-start' }}>
+                Mở hộp quà
+              </Link>
+            )}
           </div>
         </div>
+      )}
+
+      {unchosen && (
+        <Link
+          to={`/mo-qua?phieu=${unchosen.id}`}
+          className="card"
+          style={{
+            textDecoration: 'none',
+            color: 'var(--ink)',
+            fontWeight: 800,
+            border: '3px solid var(--coral)',
+          }}
+        >
+          {unchosen.status === 'chon_lai'
+            ? 'Bố nhờ con chọn lại quà. Chạm để chọn nhé!'
+            : 'Con có hộp quà chưa chọn quà. Chạm để chọn nhé!'}
+        </Link>
       )}
 
       {kid.track === 'teen' ? (
@@ -167,6 +192,7 @@ function StageMap({ kid }: { kid: KidData }) {
           </p>
         </>
       )}
+      <KidNav badge={todo + (next?.ready ? 1 : 0)} />
     </main>
   );
 }
