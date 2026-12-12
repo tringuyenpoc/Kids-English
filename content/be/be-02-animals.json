@@ -1,0 +1,67 @@
+{
+  "id": "be-02-animals",
+  "track": "be",
+  "order": 2,
+  "title": "Animals",
+  "titleVi": "Con vật",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "cat",
+      "options": ["cat", "dog", "pig", "cow"],
+      "answer": "cat"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "dog",
+      "options": ["fish", "dog", "bird", "duck"],
+      "answer": "dog"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "bird",
+      "options": ["bird", "rabbit", "lion", "cat"],
+      "answer": "bird"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "rabbit",
+      "options": ["cow", "monkey", "rabbit", "frog"],
+      "answer": "rabbit"
+    },
+    {
+      "type": "pick_word",
+      "image": "lion",
+      "options": ["lion", "duck", "pig"],
+      "answer": "lion"
+    },
+    {
+      "type": "pick_word",
+      "image": "elephant",
+      "options": ["monkey", "elephant", "rabbit"],
+      "answer": "elephant"
+    },
+    {
+      "type": "pick_word",
+      "image": "duck",
+      "options": ["bird", "fish", "duck"],
+      "answer": "duck"
+    },
+    {
+      "type": "spell_word",
+      "image": "cat",
+      "answer": "cat"
+    },
+    {
+      "type": "spell_word",
+      "image": "pig",
+      "answer": "pig"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "monkey",
+      "options": ["frog", "monkey", "elephant", "dog"],
+      "answer": "monkey"
+    }
+  ]
+}

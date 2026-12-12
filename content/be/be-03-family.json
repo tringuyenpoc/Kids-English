@@ -1,0 +1,68 @@
+{
+  "id": "be-03-family",
+  "track": "be",
+  "order": 3,
+  "title": "Family",
+  "titleVi": "Gia đình",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "mother",
+      "options": ["mother", "father", "baby", "grandpa"],
+      "answer": "mother"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "father",
+      "options": ["sister", "father", "grandma", "mother"],
+      "answer": "father"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "baby",
+      "options": ["brother", "grandpa", "baby", "sister"],
+      "answer": "baby"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "grandma",
+      "options": ["grandma", "mother", "baby", "father"],
+      "answer": "grandma"
+    },
+    {
+      "type": "pick_word",
+      "image": "brother",
+      "options": ["brother", "sister", "baby"],
+      "answer": "brother"
+    },
+    {
+      "type": "pick_word",
+      "image": "grandpa",
+      "options": ["father", "grandpa", "brother"],
+      "answer": "grandpa"
+    },
+    {
+      "type": "pick_word",
+      "image": "sister",
+      "options": ["mother", "baby", "sister"],
+      "answer": "sister"
+    },
+    {
+      "type": "spell_word",
+      "image": "baby",
+      "answer": "baby"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "sister",
+      "options": ["sister", "brother", "father", "grandpa"],
+      "answer": "sister"
+    },
+    {
+      "type": "pick_word",
+      "image": "mother",
+      "options": ["grandma", "mother", "sister"],
+      "answer": "mother"
+    }
+  ]
+}

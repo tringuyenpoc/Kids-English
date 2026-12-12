@@ -1,0 +1,67 @@
+{
+  "id": "be-04-food",
+  "track": "be",
+  "order": 4,
+  "title": "Food",
+  "titleVi": "Đồ ăn",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "apple",
+      "options": ["apple", "banana", "cake", "egg"],
+      "answer": "apple"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "banana",
+      "options": ["rice", "milk", "banana", "bread"],
+      "answer": "banana"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "egg",
+      "options": ["carrot", "egg", "grapes", "candy"],
+      "answer": "egg"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "milk",
+      "options": ["milk", "cake", "apple", "rice"],
+      "answer": "milk"
+    },
+    {
+      "type": "pick_word",
+      "image": "bread",
+      "options": ["bread", "rice", "egg"],
+      "answer": "bread"
+    },
+    {
+      "type": "pick_word",
+      "image": "carrot",
+      "options": ["banana", "carrot", "candy"],
+      "answer": "carrot"
+    },
+    {
+      "type": "pick_word",
+      "image": "grapes",
+      "options": ["apple", "cake", "grapes"],
+      "answer": "grapes"
+    },
+    {
+      "type": "spell_word",
+      "image": "egg",
+      "answer": "egg"
+    },
+    {
+      "type": "spell_word",
+      "image": "cake",
+      "answer": "cake"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "rice",
+      "options": ["bread", "rice", "milk", "carrot"],
+      "answer": "rice"
+    }
+  ]
+}

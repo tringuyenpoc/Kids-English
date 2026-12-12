@@ -72,8 +72,14 @@ npm run dev                  # mở địa chỉ hiện ra trong terminal
 ## Thêm bài học mới
 
 1. Sao chép một file trong `content/be/` (hoặc `content/teen/`), đổi `id`, `order`, `title` và câu hỏi.
-2. Chạy `npm run sync-stages` — nếu có lỗi (đáp án không nằm trong lựa chọn…) lệnh sẽ báo.
+2. Chạy `npm run sync-stages` và `npm test` — nếu có lỗi (đáp án không nằm trong lựa chọn, thiếu hình…) lệnh sẽ báo.
 3. Chạy SQL in ra trong Supabase SQL Editor, rồi đẩy code lên GitHub.
+
+## Hình minh họa
+
+- Hình con vật, đồ ăn, gia đình, cơ thể: **Twemoji** (https://github.com/jdecked/twemoji), giấy phép **CC-BY 4.0** — được dùng miễn phí nhưng phải ghi nguồn (đã ghi ở cuối bản đồ chặng và trong `public/pictures/NGUON-HINH.txt`).
+- Màu sắc và số đếm do app tự vẽ (`src/components/Picture.tsx`).
+- Thêm hình mới: tải file SVG Twemoji tương ứng, đặt tên theo từ tiếng Anh vào `public/pictures/`, rồi thêm tên đó vào `FILES` trong `src/components/pictures.ts`. Lệnh `npm test` sẽ báo nếu bài học dùng hình chưa có.
 
 ## Sao lưu
 

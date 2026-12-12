@@ -1,0 +1,71 @@
+{
+  "id": "be-05-numbers",
+  "track": "be",
+  "order": 5,
+  "title": "Numbers",
+  "titleVi": "Số đếm",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "one",
+      "options": ["one", "two", "three", "four"],
+      "answer": "one"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "three",
+      "options": ["two", "five", "three", "one"],
+      "answer": "three"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "five",
+      "options": ["four", "five", "six", "three"],
+      "answer": "five"
+    },
+    {
+      "type": "pick_word",
+      "image": "two",
+      "options": ["two", "three", "four"],
+      "answer": "two",
+      "text": "How many apples?"
+    },
+    {
+      "type": "pick_word",
+      "image": "four",
+      "options": ["six", "four", "five"],
+      "answer": "four",
+      "text": "How many apples?"
+    },
+    {
+      "type": "pick_word",
+      "image": "six",
+      "options": ["seven", "eight", "six"],
+      "answer": "six",
+      "text": "How many apples?"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "eight",
+      "options": ["eight", "nine", "six", "ten"],
+      "answer": "eight"
+    },
+    {
+      "type": "spell_word",
+      "image": "two",
+      "answer": "two"
+    },
+    {
+      "type": "spell_word",
+      "image": "ten",
+      "answer": "ten"
+    },
+    {
+      "type": "pick_word",
+      "image": "ten",
+      "options": ["eight", "nine", "ten"],
+      "answer": "ten",
+      "text": "How many apples?"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Hình minh họa trong thư mục này lấy từ Twemoji (https://github.com/jdecked/twemoji).
+Copyright 2019–nay Twitter, Inc and other contributors.
+Giấy phép: Creative Commons Attribution 4.0 (CC-BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+Tên file đã được đổi theo từ tiếng Anh (vd 1f431.svg -> cat.svg); nội dung hình giữ nguyên.

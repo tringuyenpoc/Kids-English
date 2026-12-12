@@ -10,6 +10,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icons/apple-touch-icon.png'],
+      // Lưu sẵn cả hình để học được khi mất mạng
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'] },
       manifest: {
         name: 'Học tiếng Anh',
         short_name: 'Học tiếng Anh',

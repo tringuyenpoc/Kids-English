@@ -162,6 +162,9 @@ function StageMap({ kid }: { kid: KidData }) {
               );
             })}
           </div>
+          <p className="muted" style={{ fontSize: 11, textAlign: 'center', marginTop: 16 }}>
+            Hình minh họa: Twemoji, CC-BY 4.0
+          </p>
         </>
       )}
     </main>

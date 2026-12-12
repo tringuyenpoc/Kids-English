@@ -24,12 +24,13 @@ export function PlayPage() {
   if (state.kind === 'loading') return <p className="page muted">Đang tải…</p>;
   if (state.kind !== 'ready' || !stage || stage.track !== state.data.track)
     return <Navigate to="/" replace />;
-  return <Game stage={stage} timing={state.data.timing} />;
+  // key: đổi chặng thì làm mới hoàn toàn màn chơi
+  return <Game key={stage.id} stage={stage} timing={state.data.timing} />;
 }
 
 const PROMPTS: Record<Question['type'], string> = {
   listen_pick_image: 'Nghe rồi chọn hình đúng nhé!',
-  pick_word: 'Hình này là màu gì?',
+  pick_word: 'Nhìn hình rồi chọn từ đúng nhé!',
   spell_word: 'Xếp chữ thành từ đúng nhé!',
   fill_blank: 'Chọn từ đúng',
   vocab_meaning: 'Chọn nghĩa đúng',
@@ -88,8 +89,9 @@ function Game({ stage, timing }: { stage: Stage; timing: Timing }) {
     navigate('/ket-qua', { replace: true, state: result });
   }
 
-  const title =
-    q.type === 'listen_pick_image'
+  const title = q.text
+    ? q.text
+    : q.type === 'listen_pick_image'
       ? `Which one is ${q.say}?`
       : q.type === 'pick_word'
         ? 'What is this?'

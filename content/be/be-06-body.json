@@ -1,0 +1,67 @@
+{
+  "id": "be-06-body",
+  "track": "be",
+  "order": 6,
+  "title": "My body",
+  "titleVi": "Cơ thể",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "eye",
+      "options": ["eye", "ear", "nose", "mouth"],
+      "answer": "eye"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "hand",
+      "options": ["foot", "hand", "leg", "tooth"],
+      "answer": "hand"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "nose",
+      "options": ["mouth", "eye", "nose", "ear"],
+      "answer": "nose"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "foot",
+      "options": ["leg", "foot", "hand", "eye"],
+      "answer": "foot"
+    },
+    {
+      "type": "pick_word",
+      "image": "ear",
+      "options": ["ear", "eye", "nose"],
+      "answer": "ear"
+    },
+    {
+      "type": "pick_word",
+      "image": "mouth",
+      "options": ["tooth", "mouth", "nose"],
+      "answer": "mouth"
+    },
+    {
+      "type": "pick_word",
+      "image": "tooth",
+      "options": ["hand", "tooth", "mouth"],
+      "answer": "tooth"
+    },
+    {
+      "type": "spell_word",
+      "image": "eye",
+      "answer": "eye"
+    },
+    {
+      "type": "spell_word",
+      "image": "hand",
+      "answer": "hand"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "leg",
+      "options": ["leg", "hand", "foot", "ear"],
+      "answer": "leg"
+    }
+  ]
+}
