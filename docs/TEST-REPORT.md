@@ -51,11 +51,29 @@
 5. [ ] Đổi ngưỡng giây → lưu.
 6. [ ] Bấm "Xuất dữ liệu" → có file JSON trong máy.
 
-**B. Máy bé (mỗi bé 1 máy)** 7. [ ] Quét QR bằng camera → "Máy này là của …" → Bắt đầu học. 8. [ ] Thêm app ra màn hình chính (iPhone: Safari; Android: Chrome), mở lại từ icon vẫn vào thẳng bản đồ. 9. [ ] Nghe được giọng đọc tiếng Anh; nút "Nghe lại" chạy. 10. [ ] Chơi hết 1 chặng → màn kết quả → về bản đồ thấy sao tăng, chặng sau mở. 11. [ ] Chơi lại chặng cũ kém hơn → không cộng sao (đúng thiết kế). 12. [ ] Tắt mạng, mở app (đã từng mở khi có mạng) → vẫn xem bản đồ và chơi được; ở màn kết quả bật mạng lại rồi bấm "Lưu lại kết quả". Lưu ý: nếu đóng app trước khi lưu thì kết quả lần đó bị mất. 13. [ ] Bé Teen: thấy giao diện tím, câu có giải thích tiếng Việt.
+**B. Máy bé (mỗi bé 1 máy)**
 
-**C. Vòng thưởng** 14. [ ] Đủ mốc → nút "Mở hộp quà" → mở → chọn quà → "Đã gửi cho bố". 15. [ ] Hộp thư của bố có phiếu, số trên tab đúng. 16. [ ] Bấm "Nhờ chọn lại" kèm lời nhắn → bé thấy lời nhắn và chọn lại được. 17. [ ] Bấm "Đã trao" → ngân sách tuần tăng; phiếu vượt trần hiện "Chờ tuần sau".
+7. [ ] Quét QR bằng camera → "Máy này là của …" → Bắt đầu học.
+8. [ ] Thêm app ra màn hình chính (iPhone: Safari; Android: Chrome), mở lại từ icon vẫn vào thẳng bản đồ.
+9. [ ] Nghe được giọng đọc tiếng Anh; nút "Nghe lại" chạy.
+10. [ ] Chơi hết 1 chặng → màn kết quả → về bản đồ thấy sao tăng, chặng sau mở.
+11. [ ] Chơi lại chặng cũ kém hơn → không cộng sao (đúng thiết kế).
+12. [ ] Tắt mạng, mở app (đã từng mở khi có mạng) → vẫn xem bản đồ và chơi được; ở màn kết quả bật mạng lại rồi bấm "Lưu lại kết quả". Lưu ý: nếu đóng app trước khi lưu thì kết quả lần đó bị mất.
+13. [ ] Bé Teen: thấy giao diện tím, câu có giải thích tiếng Việt.
 
-**D. Sự cố thường gặp** 18. [ ] Xóa dữ liệu trình duyệt trên máy bé → máy báo chưa kích hoạt → tạo mã mới → kích hoạt lại → sao còn nguyên. 19. [ ] Nhập sai mã nhiều lần → báo chờ 1 tiếng.
+
+**C. Vòng thưởng**
+
+14. [ ] Đủ mốc → nút "Mở hộp quà" → mở → chọn quà → "Đã gửi cho bố".
+15. [ ] Hộp thư của bố có phiếu, số trên tab đúng.
+16. [ ] Bấm "Nhờ chọn lại" kèm lời nhắn → bé thấy lời nhắn và chọn lại được.
+17. [ ] Bấm "Đã trao" → ngân sách tuần tăng; phiếu vượt trần hiện "Chờ tuần sau".
+
+
+**D. Sự cố thường gặp**
+
+18. [ ] Xóa dữ liệu trình duyệt trên máy bé → máy báo chưa kích hoạt → tạo mã mới → kích hoạt lại → sao còn nguyên.
+19. [ ] Nhập sai mã nhiều lần → báo chờ 1 tiếng.
 
 ## 6. Tiêu chí đủ điều kiện dùng chính thức
 
