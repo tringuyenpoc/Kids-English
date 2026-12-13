@@ -1,0 +1,67 @@
+{
+  "id": "be-09-fruits",
+  "track": "be",
+  "order": 9,
+  "title": "Fruits",
+  "titleVi": "Trái cây",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "mango",
+      "options": ["mango", "lemon", "pear", "peach"],
+      "answer": "mango"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "watermelon",
+      "options": ["cherry", "watermelon", "coconut", "mango"],
+      "answer": "watermelon"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "strawberry",
+      "options": ["pineapple", "pear", "strawberry", "lemon"],
+      "answer": "strawberry"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "pineapple",
+      "options": ["pineapple", "mango", "cherry", "watermelon"],
+      "answer": "pineapple"
+    },
+    {
+      "type": "pick_word",
+      "image": "lemon",
+      "options": ["lemon", "peach", "pear"],
+      "answer": "lemon"
+    },
+    {
+      "type": "pick_word",
+      "image": "cherry",
+      "options": ["coconut", "cherry", "mango"],
+      "answer": "cherry"
+    },
+    {
+      "type": "pick_word",
+      "image": "coconut",
+      "options": ["strawberry", "peach", "coconut"],
+      "answer": "coconut"
+    },
+    {
+      "type": "spell_word",
+      "image": "pear",
+      "answer": "pear"
+    },
+    {
+      "type": "spell_word",
+      "image": "lemon",
+      "answer": "lemon"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "peach",
+      "options": ["pear", "lemon", "peach", "cherry"],
+      "answer": "peach"
+    }
+  ]
+}

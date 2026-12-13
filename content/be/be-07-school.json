@@ -1,0 +1,67 @@
+{
+  "id": "be-07-school",
+  "track": "be",
+  "order": 7,
+  "title": "School",
+  "titleVi": "Đồ dùng học tập",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "book",
+      "options": ["book", "bag", "pencil", "ruler"],
+      "answer": "book"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "pencil",
+      "options": ["crayon", "pencil", "scissors", "book"],
+      "answer": "pencil"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "bag",
+      "options": ["clock", "ruler", "bag", "book"],
+      "answer": "bag"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "scissors",
+      "options": ["scissors", "pencil", "crayon", "bag"],
+      "answer": "scissors"
+    },
+    {
+      "type": "pick_word",
+      "image": "ruler",
+      "options": ["ruler", "pencil", "book"],
+      "answer": "ruler"
+    },
+    {
+      "type": "pick_word",
+      "image": "crayon",
+      "options": ["clock", "crayon", "bag"],
+      "answer": "crayon"
+    },
+    {
+      "type": "pick_word",
+      "image": "clock",
+      "options": ["book", "scissors", "clock"],
+      "answer": "clock"
+    },
+    {
+      "type": "spell_word",
+      "image": "book",
+      "answer": "book"
+    },
+    {
+      "type": "spell_word",
+      "image": "bag",
+      "answer": "bag"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "ruler",
+      "options": ["bag", "ruler", "clock", "scissors"],
+      "answer": "ruler"
+    }
+  ]
+}

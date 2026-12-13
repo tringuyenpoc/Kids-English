@@ -1,0 +1,66 @@
+{
+  "id": "be-11-weather",
+  "track": "be",
+  "order": 11,
+  "title": "Weather",
+  "titleVi": "Thời tiết & thiên nhiên",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "sun",
+      "options": ["sun", "moon", "star", "cloud"],
+      "answer": "sun"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "rain",
+      "options": ["snow", "rain", "rainbow", "sun"],
+      "answer": "rain"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "cloud",
+      "options": ["tree", "flower", "cloud", "rain"],
+      "answer": "cloud"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "rainbow",
+      "options": ["rainbow", "star", "snow", "moon"],
+      "answer": "rainbow"
+    },
+    {
+      "type": "pick_word",
+      "image": "snow",
+      "options": ["snow", "rain", "sun"],
+      "answer": "snow"
+    },
+    {
+      "type": "pick_word",
+      "image": "tree",
+      "options": ["flower", "tree", "star"],
+      "answer": "tree"
+    },
+    {
+      "type": "pick_word",
+      "image": "flower",
+      "options": ["tree", "moon", "flower"],
+      "answer": "flower"
+    },
+    {
+      "type": "spell_word",
+      "image": "sun",
+      "answer": "sun"
+    },
+    {
+      "type": "spell_word",
+      "image": "star",
+      "answer": "star"
+    },
+    {
+      "type": "spell_word",
+      "image": "moon",
+      "answer": "moon"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "be-12-clothes",
+  "track": "be",
+  "order": 12,
+  "title": "Clothes",
+  "titleVi": "Quần áo",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "shirt",
+      "options": ["shirt", "dress", "hat", "coat"],
+      "answer": "shirt"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "dress",
+      "options": ["socks", "dress", "scarf", "shoes"],
+      "answer": "dress"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "hat",
+      "options": ["glasses", "coat", "hat", "shirt"],
+      "answer": "hat"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "shoes",
+      "options": ["shoes", "socks", "dress", "scarf"],
+      "answer": "shoes"
+    },
+    {
+      "type": "pick_word",
+      "image": "socks",
+      "options": ["socks", "shoes", "hat"],
+      "answer": "socks"
+    },
+    {
+      "type": "pick_word",
+      "image": "scarf",
+      "options": ["coat", "scarf", "shirt"],
+      "answer": "scarf"
+    },
+    {
+      "type": "pick_word",
+      "image": "glasses",
+      "options": ["hat", "dress", "glasses"],
+      "answer": "glasses"
+    },
+    {
+      "type": "spell_word",
+      "image": "hat",
+      "answer": "hat"
+    },
+    {
+      "type": "spell_word",
+      "image": "coat",
+      "answer": "coat"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "coat",
+      "options": ["scarf", "shirt", "coat", "glasses"],
+      "answer": "coat"
+    }
+  ]
+}

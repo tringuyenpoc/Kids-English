@@ -39,9 +39,12 @@ const PROMPTS: Record<Question['type'], string> = {
 
 function Game({ stage, timing }: { stage: Stage; timing: Timing }) {
   const navigate = useNavigate();
-  // Xáo lựa chọn một lần khi vào chặng.
+  // Xáo thứ tự câu hỏi và lựa chọn mỗi lần vào chặng, để chơi lại không bị nhàm.
   const [questions] = useState(() =>
-    stage.questions.map((q) => ({ ...q, options: q.options ? shuffle(q.options) : undefined })),
+    shuffle(stage.questions).map((q) => ({
+      ...q,
+      options: q.options ? shuffle(q.options) : undefined,
+    })),
   );
   const [index, setIndex] = useState(0);
   const [stars, setStars] = useState<number[]>([]);

@@ -1,0 +1,66 @@
+{
+  "id": "be-14-sea",
+  "track": "be",
+  "order": 14,
+  "title": "Sea animals",
+  "titleVi": "Con vật biển",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "whale",
+      "options": ["whale", "crab", "shark", "turtle"],
+      "answer": "whale"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "crab",
+      "options": ["shrimp", "crab", "octopus", "fish"],
+      "answer": "crab"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "octopus",
+      "options": ["dolphin", "turtle", "octopus", "whale"],
+      "answer": "octopus"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "dolphin",
+      "options": ["dolphin", "shark", "fish", "crab"],
+      "answer": "dolphin"
+    },
+    {
+      "type": "pick_word",
+      "image": "turtle",
+      "options": ["turtle", "whale", "shrimp"],
+      "answer": "turtle"
+    },
+    {
+      "type": "pick_word",
+      "image": "shark",
+      "options": ["dolphin", "shark", "octopus"],
+      "answer": "shark"
+    },
+    {
+      "type": "pick_word",
+      "image": "shrimp",
+      "options": ["crab", "fish", "shrimp"],
+      "answer": "shrimp"
+    },
+    {
+      "type": "spell_word",
+      "image": "crab",
+      "answer": "crab"
+    },
+    {
+      "type": "spell_word",
+      "image": "fish",
+      "answer": "fish"
+    },
+    {
+      "type": "spell_word",
+      "image": "shark",
+      "answer": "shark"
+    }
+  ]
+}

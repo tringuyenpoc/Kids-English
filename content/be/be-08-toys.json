@@ -1,0 +1,66 @@
+{
+  "id": "be-08-toys",
+  "track": "be",
+  "order": 8,
+  "title": "Toys",
+  "titleVi": "Đồ chơi",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "ball",
+      "options": ["ball", "kite", "robot", "drum"],
+      "answer": "ball"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "kite",
+      "options": ["teddy", "kite", "balloon", "ball"],
+      "answer": "kite"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "robot",
+      "options": ["puzzle", "drum", "robot", "kite"],
+      "answer": "robot"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "teddy",
+      "options": ["teddy", "robot", "ball", "balloon"],
+      "answer": "teddy"
+    },
+    {
+      "type": "pick_word",
+      "image": "balloon",
+      "options": ["balloon", "kite", "ball"],
+      "answer": "balloon"
+    },
+    {
+      "type": "pick_word",
+      "image": "drum",
+      "options": ["robot", "drum", "puzzle"],
+      "answer": "drum"
+    },
+    {
+      "type": "pick_word",
+      "image": "puzzle",
+      "options": ["teddy", "ball", "puzzle"],
+      "answer": "puzzle"
+    },
+    {
+      "type": "spell_word",
+      "image": "ball",
+      "answer": "ball"
+    },
+    {
+      "type": "spell_word",
+      "image": "kite",
+      "answer": "kite"
+    },
+    {
+      "type": "spell_word",
+      "image": "drum",
+      "answer": "drum"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "be-13-house",
+  "track": "be",
+  "order": 13,
+  "title": "My house",
+  "titleVi": "Ngôi nhà",
+  "questions": [
+    {
+      "type": "listen_pick_image",
+      "say": "bed",
+      "options": ["bed", "chair", "door", "sofa"],
+      "answer": "bed"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "door",
+      "options": ["window", "door", "key", "bath"],
+      "answer": "door"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "chair",
+      "options": ["sofa", "house", "chair", "bed"],
+      "answer": "chair"
+    },
+    {
+      "type": "listen_pick_image",
+      "say": "window",
+      "options": ["window", "door", "bed", "key"],
+      "answer": "window"
+    },
+    {
+      "type": "pick_word",
+      "image": "key",
+      "options": ["key", "bath", "chair"],
+      "answer": "key"
+    },
+    {
+      "type": "pick_word",
+      "image": "sofa",
+      "options": ["bed", "sofa", "window"],
+      "answer": "sofa"
+    },
+    {
+      "type": "pick_word",
+      "image": "house",
+      "options": ["door", "key", "house"],
+      "answer": "house"
+    },
+    {
+      "type": "spell_word",
+      "image": "bed",
+      "answer": "bed"
+    },
+    {
+      "type": "spell_word",
+      "image": "door",
+      "answer": "door"
+    },
+    {
+      "type": "spell_word",
+      "image": "key",
+      "answer": "key"
+    }
+  ]
+}
