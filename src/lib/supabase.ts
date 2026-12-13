@@ -16,6 +16,7 @@ const MESSAGES: Record<string, string> = {
   not_a_kid: 'Máy này chưa được kích hoạt.',
   not_admin: 'Chỉ quản trị mới làm được việc này.',
   stage_locked: 'Chặng này chưa mở.',
+  stage_not_found: 'Chặng này chưa được khai báo trên máy chủ (bố cần chạy file SQL chặng mới).',
   no_box_available: 'Chưa đủ sao để mở hộp quà.',
   gift_too_expensive: 'Món quà này lớn hơn giá trị hộp.',
   already_chosen: 'Con đã chọn quà rồi.',

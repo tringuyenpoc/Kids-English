@@ -126,5 +126,9 @@ export function useKidData() {
     void load(userId);
   }, [loading, userId, isAnonymous, load]);
 
-  return { state };
+  const reload = useCallback(() => {
+    if (userId && isAnonymous) void load(userId);
+  }, [userId, isAnonymous, load]);
+
+  return { state, reload };
 }

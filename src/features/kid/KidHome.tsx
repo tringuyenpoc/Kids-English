@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { flushPending, readPending } from '../../lib/pendingResults';
+import { supabase } from '../../lib/supabase';
 import { Mascot } from '../../components/Mascot';
 import { Star } from '../../components/Star';
 import { stagesFor } from '../../lib/content';
@@ -11,7 +14,30 @@ import './kid.css';
 
 // Trang chính của bé: chào, tổng sao, tiến độ hộp quà, bản đồ chặng.
 export function KidHome() {
-  const { state } = useKidData();
+  const { state, reload } = useKidData();
+  const [resent, setResent] = useState(0);
+  const online = state.kind === 'ready' && !state.offline;
+
+  // Gửi bù các lượt chơi trước đó chưa lưu được (mất mạng, chặng mới chưa khai báo…).
+  useEffect(() => {
+    if (!online || readPending().length === 0) return;
+    let cancelled = false;
+    flushPending(async (p) => {
+      const { error } = await supabase.rpc('submit_stage', {
+        p_stage_id: p.stageId,
+        p_stars: p.stars,
+        p_durations: p.durations,
+      });
+      return !error;
+    }).then((n) => {
+      if (cancelled || n === 0) return;
+      setResent(n);
+      reload();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [online, reload]);
 
   if (state.kind === 'loading') return <p className="page muted">Đang tải…</p>;
   if (state.kind === 'error')
@@ -47,6 +73,11 @@ export function KidHome() {
 
   return (
     <>
+      {resent > 0 && (
+        <div className="offline-banner" role="status" style={{ background: 'var(--ok)' }}>
+          Đã lưu bù {resent} lượt chơi trước đó. Sao đã được cộng!
+        </div>
+      )}
       {state.offline && (
         <div className="offline-banner" role="status">
           Đang không có mạng – vẫn học được, kết quả sẽ lưu khi có mạng lại.

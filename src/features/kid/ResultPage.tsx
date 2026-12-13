@@ -6,6 +6,7 @@ import { stages } from '../../lib/content';
 import { formatVnd, nextMilestone, stageRating, stageSummary } from '../../lib/scoring';
 import { friendlyError, supabase } from '../../lib/supabase';
 import { useKidData } from '../../lib/useKidData';
+import { addPending, removePending } from '../../lib/pendingResults';
 import type { PlayResult } from './PlayPage';
 import './kid.css';
 
@@ -33,6 +34,9 @@ function Result({ result }: { result: PlayResult }) {
   const stage = stages.find((s) => s.id === result.stageId)!;
   const summary = stageSummary(result.stars);
 
+  // Mã riêng cho lượt chơi này, để giữ lại trên máy nếu chưa lưu được (không lưu trùng).
+  const [resultId] = useState(() => `${result.stageId}-${Date.now()}`);
+
   const send = useCallback(async () => {
     setSending(true);
     setError(null);
@@ -42,9 +46,15 @@ function Result({ result }: { result: PlayResult }) {
       p_durations: result.durations,
     });
     setSending(false);
-    if (err) setError(friendlyError(err));
-    else setServer(data as ServerResult);
-  }, [result]);
+    if (err) {
+      // Không để bé mất công: giữ kết quả trên máy, app tự lưu lại lần mở sau.
+      addPending({ id: resultId, ...result, savedAt: new Date().toISOString() });
+      setError(`${friendlyError(err)} Kết quả đã được giữ trên máy, app sẽ tự lưu khi có thể.`);
+    } else {
+      removePending(resultId);
+      setServer(data as ServerResult);
+    }
+  }, [result, resultId]);
 
   useEffect(() => {
     // Chỉ nộp 1 lần (React StrictMode chạy effect 2 lần khi phát triển).
