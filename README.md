@@ -87,6 +87,8 @@ Gói Free của Supabase không có sao lưu tự động. Mỗi tháng vào **Q
 
 ## Bảo mật & kiểm thử
 
+- **Sổ tay vận hành (việc định kỳ, sự cố, quay lui, khôi phục): `docs/RUNBOOK.md`.**
+- Kiểm tra trước khi dùng chính thức: `supabase/golive/1_kiem_tra.sql` (chỉ đọc) và `2_don_du_lieu_thu.sql` (dọn dữ liệu thử – đọc kỹ).
 - Checklist bảo mật, quyền riêng tư và quy định pháp luật: `docs/SECURITY.md`.
 - Báo cáo kiểm thử và danh sách thử trên máy thật (UAT): `docs/TEST-REPORT.md`.
 - Khôi phục từ file sao lưu: `node scripts/restore-from-backup.mjs <file.json> > restore.sql`, rồi chạy `restore.sql` trong Supabase SQL Editor. Sau khôi phục các máy bé phải kích hoạt lại.
