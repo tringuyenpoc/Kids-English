@@ -41,6 +41,19 @@ scripts/
 
 > Tên menu trong Supabase Dashboard có thể thay đổi theo thời gian; nếu không thấy đúng tên, tìm mục tương tự.
 
+### 1b. Tự động khai báo chặng mới (làm 1 lần)
+
+Để mỗi lần thêm bài, GitHub tự khai báo chặng lên Supabase (không phải chạy SQL bằng tay):
+
+1. SQL Editor: chạy `supabase/migrations/0006_stage_sync_role.sql`.
+2. SQL Editor: tạo mật khẩu ngẫu nhiên: `select encode(extensions.gen_random_bytes(24), 'hex');` → chép kết quả.
+3. SQL Editor: `alter role stage_sync with login password '<mật khẩu vừa chép>' valid until 'infinity';`
+4. Dashboard → nút **Connect** → **Session pooler** → chép phần **host** (dạng `aws-…-ap-south-1.pooler.supabase.com`).
+5. GitHub repo → Settings → Secrets and variables → Actions → New secret tên `STAGE_SYNC_DB_URL`, giá trị:
+   `postgresql://stage_sync.mzprcrhkatgdnyscdxqj:<mật khẩu>@<host>:5432/postgres?sslmode=require`
+
+Tài khoản `stage_sync` chỉ sửa được bảng `stages`, không đọc được dữ liệu các bé.
+
 ### 2. Chạy trên máy tính
 
 ```bash
@@ -73,7 +86,7 @@ npm run dev                  # mở địa chỉ hiện ra trong terminal
 
 1. Sao chép một file trong `content/be/` (hoặc `content/teen/`), đổi `id`, `order`, `title` và câu hỏi.
 2. Chạy `npm run sync-stages` và `npm test` — nếu có lỗi (đáp án không nằm trong lựa chọn, thiếu hình…) lệnh sẽ báo.
-3. Chạy SQL in ra trong Supabase SQL Editor, rồi đẩy code lên GitHub.
+3. Đẩy code lên GitHub. Nếu đã cài mục 1b, chặng mới tự được khai báo lên Supabase trước khi app được đăng; nếu chưa, chạy SQL in ra trong Supabase SQL Editor.
 
 ## Hình minh họa
 

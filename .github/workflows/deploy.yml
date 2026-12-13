@@ -32,6 +32,22 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # Tự khai báo danh sách chặng lên Supabase TRƯỚC khi đăng app,
+      # để bé không bao giờ gặp chặng mới mà server chưa biết.
+      # Dùng tài khoản stage_sync (chỉ sửa được bảng stages). Lỗi ở bước này thì app KHÔNG được đăng.
+      - name: Khai báo chặng lên Supabase
+        env:
+          STAGE_SYNC_DB_URL: ${{ secrets.STAGE_SYNC_DB_URL }}
+        run: |
+          if [ -z "$STAGE_SYNC_DB_URL" ]; then
+            echo "::warning::Chưa có secret STAGE_SYNC_DB_URL – bỏ qua, phải chạy SQL khai báo chặng bằng tay."
+            exit 0
+          fi
+          command -v psql >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
+          node scripts/sync-stages.mjs > stages.sql
+          psql "$STAGE_SYNC_DB_URL" -X -q -v ON_ERROR_STOP=1 -f stages.sql
+          echo "Số chặng trên Supabase:"
+          psql "$STAGE_SYNC_DB_URL" -X -At -c "select track || ': ' || count(*) from public.stages group by track order by track"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v4
         with:

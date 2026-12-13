@@ -35,14 +35,14 @@ Dành cho người quản trị (bố). Không cần biết lập trình cho cá
 
 **Xóa dữ liệu một bé (theo yêu cầu):** Các bé → nút ✕ → gõ XOA. Không khôi phục được trừ khi có file sao lưu.
 
-**Thêm bài học:** Nhờ Claude soạn file mới trong `content/` → kiểm thử tự động → đăng → chạy SQL khai báo chặng do Claude tạo (`npm run sync-stages`) trong Supabase SQL Editor.
+**Thêm bài học:** Nhờ Claude soạn file mới trong `content/` → đẩy lên GitHub → GitHub tự kiểm thử, **tự khai báo chặng lên Supabase**, rồi mới đăng app. Không cần chạy SQL bằng tay (đã cài secret `STAGE_SYNC_DB_URL`).
 
 ## 3. Xử lý sự cố
 
 | Hiện tượng | Nguyên nhân thường gặp | Cách xử lý |
 |---|---|---|
 | Mọi máy báo "Không kết nối được máy chủ" | Supabase bị tạm dừng / mất mạng | Vào supabase.com xem dự án có "Paused" không → Restore |
-| Bé chơi xong báo lỗi "không tìm thấy chặng" | Chưa chạy SQL khai báo chặng mới | Chạy file SQL chặng mới nhất |
+| Bé chơi xong báo "chặng chưa được khai báo trên máy chủ" | Bước tự khai báo chặng bị lỗi (vd đổi mật khẩu stage_sync) | GitHub → Actions → xem lần chạy đỏ; sửa secret `STAGE_SYNC_DB_URL`. Kết quả của bé được giữ trên máy và tự lưu bù |
 | Sau khi cập nhật app bị lỗi | Bản mới có lỗi | Làm **mục 4 (quay lui)** |
 | Đăng nhập quản trị báo sai | Sai mật khẩu | Supabase → Authentication → Users → đặt lại mật khẩu |
 | Máy bé hiện bản cũ | Bộ nhớ đệm của app | Đóng hẳn app rồi mở lại (app tự cập nhật lần mở sau) |
